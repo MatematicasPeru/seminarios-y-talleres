@@ -39,3 +39,21 @@ article h1,article h2{font-family:Georgia,"Times New Roman",serif;font-weight:50
 @media(max-width:760px){header{padding:20px 18px}.brand{font-size:30px}nav{gap:2px}nav>a,nav>#searchToggle{padding:7px 9px}.hero{min-height:420px;height:440px}.hero h1{letter-spacing:-1.5px}.hero-content{padding:30px}.controls{margin-bottom:35px}.palette-panel{right:0}}
 @media(max-width:480px){nav{width:100%;justify-content:space-between;flex-wrap:wrap}.palette-trigger{padding:7px 8px}.palette-panel{right:0;width:min(264px,85vw)}.hero{min-height:420px}.hero-content{padding:25px}.hero h1{font-size:37px}.arrow{width:52px;height:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Light / dark appearance */
+html[data-theme="dark"]{color-scheme:dark;--paper:#17181b;--ink:#f1efeb;--muted:#b7b7bf;--line:#37383e;--accent:#a8c9b8;--accent2:#d4bba3;--wash:linear-gradient(135deg,#293a35,#35312d)}
+html[data-theme="dark"][data-palette="aurora"]{--accent:#cbbcff;--wash:linear-gradient(135deg,#352d49,#243b40)}
+html[data-theme="dark"][data-palette="ember"]{--accent:#f0b4a8;--wash:linear-gradient(135deg,#432c2d,#40372c)}
+html[data-theme="dark"][data-palette="ocean"]{--accent:#a6d2f3;--wash:linear-gradient(135deg,#27374c,#253b3b)}
+html[data-theme="dark"][data-palette="orchid"]{--accent:#e1badf;--wash:linear-gradient(135deg,#382e45,#42323b)}
+html[data-theme="dark"][data-palette="ink"]{--accent:#d3d4d8;--wash:linear-gradient(135deg,#292b30,#35363a)}
+html[data-theme="dark"] .search,html[data-theme="dark"] .palette-panel{background:#24252a;color:var(--ink)}
+html[data-theme="dark"] .palette-panel p,html[data-theme="dark"] .date{color:var(--muted)}
+html[data-theme="dark"] .palette-choice{border-color:var(--line)}
+html[data-theme="dark"] .palette-choice[aria-pressed="true"]{border-color:var(--accent)}
+html[data-theme="dark"] .hero{color:#fff}
+#themeToggle{display:inline-grid;place-items:center;flex-shrink:0;width:40px;height:40px;border:0;border-radius:50%;padding:9px;color:var(--ink);transition:background .2s,transform .25s}
+#themeToggle:hover{background:var(--wash);transform:rotate(-12deg)}
+#themeToggle svg{width:21px;height:21px;display:block}
+#themeToggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#themeToggle{transition:none}}
